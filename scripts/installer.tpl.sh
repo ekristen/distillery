@@ -78,9 +78,10 @@ validate_sha256() {
 		elif ! cosign verify-blob \
        --certificate-identity-regexp "https://github.com/ekristen/distillery.*/.github/workflows/.*.yml@$REF" \
        --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+       --new-bundle-format \
        --bundle checksums.txt.sigstore \
        checksums.txt; then
-        echo "Signature verification failed, continuing without verification."
+        echo "Signature verification failed (cosign >= 2.5 required), continuing without verification."
     else
       echo "Signature verification succeeded."
     fi

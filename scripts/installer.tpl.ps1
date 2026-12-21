@@ -58,10 +58,11 @@ if (Get-Command cosign -ErrorAction SilentlyContinue) {
         & cosign verify-blob `
             --certificate-identity-regexp "https://github.com/ekristen/distillery.*/.github/workflows/.*.yml@$REF" `
             --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' `
+            --new-bundle-format `
             --bundle "$TMP_DIR\checksums.txt.sigstore" `
             "$TMP_DIR\checksums.txt"
     } catch {
-        Write-Warning "Signature verification failed, continuing without verification."
+        Write-Warning "Signature verification failed (cosign >= 2.5 required), continuing without verification."
     }
 } else {
     Write-Warning "Could not verify signatures, cosign is not installed."
